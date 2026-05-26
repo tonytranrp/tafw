@@ -1,6 +1,6 @@
-#curlinclude <https://raw.githubusercontent.com/mgorn/mgmake/refs/heads/main/mgmake.hxx>
+#urlinclude <https://raw.githubusercontent.com/mgorn/mgmake/refs/heads/main/mgmake.hxx>
 
-using hello_world = mgmk::target
+using hello_world = mgmk::executable
     ::name<"hello_world">
     ::sources<"example/hello_world.cxx">;
 
