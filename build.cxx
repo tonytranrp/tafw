@@ -23,7 +23,7 @@ int main() {
 	auto compile_action = build_graph.create_action(
 		std::string{ "Compile example/hello_world.cxx" }, std::string{ "Compiles example/hello_world.cxx as the build program." },
 		std::vector<dag::artifact::id>{ hello_world_src }, std::vector<dag::artifact::id>{ hello_world_exe },
-		true, sys::command_line{std::vector<std::string>{"clang-mg++", "example/hello_world.cxx", "-o", "example/hello_world.exe" }});
+		true, sys::command_line{std::vector<std::string>{"clang-mg++", "hello_world.cxx", "-o", "hello_world.exe" }});
 
 	backend::graphviz viz;
 	viz.generate(build_graph);
