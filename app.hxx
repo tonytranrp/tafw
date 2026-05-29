@@ -5,7 +5,7 @@
 namespace tafw {
     template<typename args_t...>
     struct app {
-        std::tuple<args_t...> mData{};
+        std::tuple<args_t...> m_data{};
     };
 }
 

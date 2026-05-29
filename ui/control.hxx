@@ -1,8 +1,8 @@
 #pragma once
 
 namespace tafw {
-    struct control_impl {
+    struct control {
         
     };
-    static constexpr control_impl control{};
+    static constexpr control ctl{};
 }
