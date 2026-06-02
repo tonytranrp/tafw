@@ -7,12 +7,12 @@
 
 using namespace tafw;
 
-static constexpr auto hello_world_screen = ctl.of<main_window>().with<
+static constexpr auto hello_world_window = ctl.of<main_window>().with<
     ctl.of<center_container>().with<
         ctl.of<label.text<"Hello from TAFW!">()>()
     >()
 >();
 
-using hello_world = app<screen<hello_world_screen>>;
+using hello_world = app<hello_world_window>;
 
 APP_ENTRY(hello_world);
