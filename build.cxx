@@ -1,5 +1,7 @@
 #urlinclude <https://raw.githubusercontent.com/mgorn/mgmake/refs/heads/main/mgmake.hxx>
 
+#include <iostream>
+
 /*
 using hello_world = mgmk::executable
     ::name<"hello_world">
@@ -16,19 +18,21 @@ BUILD_ENTRY(tafw)
 using namespace mgmk;
 
 int main() {
-	dag::graph build_graph{};
-
-	auto hello_world_src = build_graph.create_artifact(dag::artifact::kind::source, "example/hello_world.cxx");
-	auto hello_world_exe = build_graph.create_artifact(dag::artifact::kind::generated, "example/hello_world.exe");
-	auto compile_action = build_graph.create_action(
-		std::string{ "Compile example/hello_world.cxx" }, std::string{ "Compiles example/hello_world.cxx as the build program." },
-		std::vector<dag::artifact::id>{ hello_world_src }, std::vector<dag::artifact::id>{ hello_world_exe },
-		true, sys::command_line{std::vector<std::string>{"clang-mg++", "hello_world.cxx", "-o", "hello_world.exe" }});
+	build::request req{ build::tc_clang_mg, ".build", { "build" } };
+	auto tafw = spec::library{"tafw", spec::library::kind::interface}.add_include_dir("include");
+	auto hello_world = spec::executable{"hello_world"}.add_source("example/hello_world.cxx").link("tafw");
+	auto proj = spec::project{"tafw"}.add_target(hello_world).add_target(tafw);
+	auto graph = proj.graph(req);
 
 	backend::graphviz viz;
-	viz.generate(build_graph);
-	backend::ninja back;
-	back.build(build_graph);
+	viz.generate(graph, req);
+	
+	backend::ninja be;
+	auto result = be.build(graph, req);
+
+	if (!result) {
+		std::cerr << result.error() << std::endl;
+	}
 
 	return 0;
 }

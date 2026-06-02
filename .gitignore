@@ -69,3 +69,5 @@ Testing/
 .cache/
 /.idea
 /.cxxmg-cache
+/.build
+.ninja_log
