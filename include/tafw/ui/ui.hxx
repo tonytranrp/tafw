@@ -2,7 +2,7 @@
 
 namespace tafw {
     template<auto control_v>
-    struct screen {
+    struct ui {
         
     };
 }

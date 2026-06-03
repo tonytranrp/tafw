@@ -3,10 +3,8 @@
 #include <tuple>
 
 namespace tafw {
-    template<typename... args_t>
+    template<typename ui_t, typename... args_t>
     struct app {
-        std::tuple<args_t...> m_data{};
-
         auto run() {};
     };
 }
