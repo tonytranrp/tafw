@@ -71,3 +71,4 @@ Testing/
 /.cxxmg-cache
 /.build
 .ninja_log
+/.omx

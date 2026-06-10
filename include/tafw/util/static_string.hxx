@@ -24,7 +24,7 @@ namespace tafw {
 		// Required for template parameter equivalence checks in C++20
 		constexpr operator const char*() const { return m_data.data(); }
 
-		constexpr operator std::string_view() const { return m_data.view(); }
+		constexpr operator std::string_view() const { return view(); }
 	};
 
 	// Concat 2 static strings
